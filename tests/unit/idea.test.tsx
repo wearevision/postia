@@ -468,7 +468,7 @@ describe("AprobarSerie", () => {
     fireEvent.click(screen.getByRole("button", { name: "Aprobar la serie" }))
     const plantillas = screen.getByRole("group", { name: "Plantilla de los carruseles" })
     expect(within(plantillas).getAllByRole("radio")).toHaveLength(9)
-    fireEvent.click(within(plantillas).getByRole("radio", { name: "WR3 papel" }))
+    fireEvent.click(within(plantillas).getByRole("radio", { name: "WDI papel" }))
     fireEvent.click(screen.getByRole("button", { name: "Confirmar" }))
     await waitFor(() => expect(aprobar).toHaveBeenCalledWith("inv1", "papel"))
   })

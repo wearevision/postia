@@ -93,7 +93,7 @@ export function DestinoDePieza({ piezaId, destino, enlacePerdido, cargar, poner 
           onChange={(e) => elegirWeb(e.target.value as Web | "")}
         >
           <option value="">Sin enlace</option>
-          <option value="wr3">WR3</option>
+          <option value="wr3">WDI</option>
           <option value="wav">wearevision.cl</option>
         </select>
       </label>

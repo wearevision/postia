@@ -85,7 +85,7 @@ export async function clientes(db: Db): Promise<ClienteConCasos[]> {
       era: c.era === "wav" ? "wav" : "trayectoria",
     })
   }
-  // An exception may name a client that has no case in the file (a WR3 study): it still gets its row.
+  // An exception may name a client that has no case in the file (a WDI study): it still gets its row.
   for (const e of excepciones.data) {
     de(e.cliente).excepciones.push({
       id: e.id,

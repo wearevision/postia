@@ -9,9 +9,9 @@ export interface Tema {
 // Port of wr3-web carousels.mjs `themes`, same ids and order. Each theme only reassigns the role tokens;
 // .raised panels may re-scope them for their inside.
 export const TEMAS = {
-  oscura: { nombre: "WR3 oscura", familia: "wr3", css: "" },
+  oscura: { nombre: "WDI oscura", familia: "wr3", css: "" },
   papel: {
-    nombre: "WR3 papel",
+    nombre: "WDI papel",
     familia: "wr3",
     css: `
 .theme-papel { --ground: #ede7db; --paper: #11121a; --bone: #3d3a45; --hair: #cfc6b4; --pink: #c2007a;
@@ -21,7 +21,7 @@ export const TEMAS = {
 .theme-papel .bar.last .fill { background: #ff009b; }`,
   },
   magenta: {
-    nombre: "WR3 magenta",
+    nombre: "WDI magenta",
     familia: "wr3",
     css: `
 .theme-magenta { --ground: #ff009b; --paper: #11121a; --bone: #2e0a20; --hair: rgba(17,18,26,.28); --pink: #11121a;

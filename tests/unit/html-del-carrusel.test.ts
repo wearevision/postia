@@ -47,7 +47,7 @@ describe("htmlDelCarrusel", () => {
 
   test("the closing slide signs with the family's line and the WAV families carry the logo", () => {
     expect(htmlDelCarrusel({ tema: "papel", ...carrusel }, url)).toContain(
-      "WAV Research · focus groups en Santiago de Chile",
+      "WDI · Cada conversación puede convertirse en datos",
     )
     expect(htmlDelCarrusel({ tema: "wav-papel", ...carrusel }, url)).toContain('id="wav-grad"')
   })

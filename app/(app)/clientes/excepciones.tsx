@@ -27,7 +27,7 @@ function aliasEscritos(alias: string): string[] {
 }
 
 interface FormularioProps {
-  /** Null when the person types the client's name (a client without cases, such as a WR3 study). */
+  /** Null when the person types the client's name (a client without cases, such as a WDI study). */
   cliente: string | null
   casos: ClienteConCasos["casos"]
   hoy: string
@@ -267,7 +267,7 @@ export function ClienteFueraDeLaLista({ hoy, marcar }: { hoy: string; marcar: Ma
       <summary className="flex min-h-11 cursor-pointer items-center py-2 font-medium">
         Cliente que no está en la lista
       </summary>
-      <p className="text-sm text-apagado">Por ejemplo, un estudio confidencial de WR3.</p>
+      <p className="text-sm text-apagado">Por ejemplo, un estudio confidencial de WDI.</p>
       <FormularioDeExcepcion cliente={null} casos={[]} hoy={hoy} marcar={marcar} />
     </details>
   )

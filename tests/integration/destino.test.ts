@@ -338,11 +338,11 @@ describe("ponerDestino", () => {
       ),
     ).toEqual({
       ok: false,
-      error: "Esa página no está en la lista de WR3.",
+      error: "Esa página no está en la lista de WDI.",
     })
     expect(await ponerDestino(db, { piezaId, web: "wr3", url: URL_WR3 }, lector(new Error("503")))).toEqual({
       ok: false,
-      error: "No pude leer las páginas de WR3.",
+      error: "No pude leer las páginas de WDI.",
     })
   })
 

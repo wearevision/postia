@@ -64,7 +64,7 @@ export function FormularioDeInvestigacion({ sugerencias, pedir, alPedir }: Props
             onChange={(evento) => setTema(evento.target.value)}
             rows={3}
             maxLength={300}
-            placeholder="Por ejemplo: WR3 y focus groups"
+            placeholder="Por ejemplo: WDI y focus groups"
             className={CAMPO}
           />
         </label>

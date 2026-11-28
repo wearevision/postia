@@ -38,7 +38,7 @@ const PRECIOS = [
   /(?<![\d.,])\d(?:[\d.,]*\d)?\s?(?:millones de pesos|millones de dolares|dolares|pesos|euros?|eur|€|lucas|usd|clp|uf)(?![\p{L}])/gu,
   /(?<![\p{L}])presupuestos?(?![\p{L}])/gu,
 ]
-// «+20 años», «más de 25 años», «20 años de experiencia», «+200 proyectos», «200+ proyectos»: from twenty years and
+// «+20 años», «más de 25 años», «20 años de experiencia», «+600 proyectos», «600+ proyectos»: from twenty years and
 // two hundred projects up. The lookbehind keeps «120 años» out and stops each try at one start.
 const ANOS = String.raw`(?:[2-9]\d|veinte|treinta)`
 const PROYECTOS = String.raw`[2-9]\d\d`
@@ -144,7 +144,7 @@ export function prepararRevision(excepciones: readonly Excepcion[], hoy: string)
       indice,
       hallazgo: { tipo: "precio" as const, fragmento },
     }))
-    // «+20 años» and «+200 proyectos» are Federico's: WAV may say them only while naming him.
+    // «+20 años» and «+600 proyectos» are Federico's: WAV may say them only while naming him.
     const trayectoria =
       voz === "nosotros" && !normal.includes("federico")
         ? buscar(nfc, normal, TRAYECTORIA).map(({ indice, fragmento }) => ({

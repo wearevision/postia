@@ -34,8 +34,8 @@ export const MARCAS: Record<Familia, Marca> = {
   wr3: {
     fuentes: () => "",
     defs: "",
-    marca: `<span class="brand">WAV Research</span><span class="tag">WR3</span>`,
-    firma: "WAV Research · focus groups en Santiago de Chile",
+    marca: `<span class="brand">WAV Data Intelligence</span><span class="tag">WDI</span>`,
+    firma: "WDI · Cada conversación puede convertirse en datos",
   },
   wav: {
     fuentes: () => "",
