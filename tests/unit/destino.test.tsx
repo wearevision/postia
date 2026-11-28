@@ -23,10 +23,10 @@ describe("DestinoDePieza", () => {
   })
 
   test("shows the error and offers no page when the list cannot be read", async () => {
-    const cargar = vi.fn(async () => ({ ok: false as const, error: "No pude leer las páginas de WR3." }))
+    const cargar = vi.fn(async () => ({ ok: false as const, error: "No pude leer las páginas de WDI." }))
     render(<DestinoDePieza piezaId="p1" destino={null} enlacePerdido={false} cargar={cargar} poner={vi.fn()} />)
     await act(async () => fireEvent.change(screen.getByLabelText("Destino"), { target: { value: "wr3" } }))
-    expect(screen.getByRole("alert").textContent).toBe("No pude leer las páginas de WR3.")
+    expect(screen.getByRole("alert").textContent).toBe("No pude leer las páginas de WDI.")
     expect(screen.queryByLabelText("Página")).toBeNull()
   })
 

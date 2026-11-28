@@ -59,7 +59,7 @@ export function leerCasos(json: unknown): CasoParaCargar[] {
   })
 }
 
-/** D13 defaults: private events are not named. Confidential WR3 studies are not in the file; Federico marks them. */
+/** D13 defaults: private events are not named. Confidential WDI studies are not in the file; Federico marks them. */
 export function excepcionesIniciales(
   casos: readonly Pick<CasoDelArchivo, "slug" | "client" | "exception">[],
 ): { cliente: string; caso_slug: string; tipo: "no_nombrar" }[] {

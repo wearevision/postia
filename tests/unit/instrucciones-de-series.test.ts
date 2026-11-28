@@ -7,6 +7,7 @@ import {
   mensajeDeOtraIdea,
   mensajeDeReparacion,
   mensajeDeSerie,
+  reglasDeIdeas,
   sistemaDeCarrusel,
   sistemaDeSerie,
 } from "@/lib/series/instrucciones"
@@ -190,7 +191,7 @@ describe("sistemaDeCarrusel", () => {
   })
 
   test("lists the allowed theme ids with their family", () => {
-    expect(sistema).toContain("oscura (WR3 oscura, familia WR3)")
+    expect(sistema).toContain("oscura (WDI oscura, familia WDI)")
     expect(sistema).toContain("wav-noche (WAV noche, familia WAV)")
     expect(sistema).not.toContain("personal-claro")
   })
@@ -284,5 +285,19 @@ describe("mensajeDeReparacion", () => {
     expect(mensaje).toContain("«Lámina 4: El título pasa las 12 palabras.»")
     expect(mensaje).toContain("<respuesta_anterior>")
     expect(mensaje).not.toContain("x</respuesta_anterior>")
+  })
+})
+
+describe("research line naming", () => {
+  test("idea rules state «+600 proyectos» and no longer the old «+200»", () => {
+    const reglas = reglasDeIdeas("", [])
+    expect(reglas).toContain("«+600 proyectos»")
+    expect(reglas).not.toContain("200 proyectos")
+  })
+
+  test("the carousel prompt calls the research line WDI, never WR3", () => {
+    const sistema = sistemaDeCarrusel(CONTEXTO, ["oscura", "wav-noche"])
+    expect(sistema).toContain("los de WDI para temas de investigación")
+    expect(sistema).not.toContain("WR3")
   })
 })

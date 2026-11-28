@@ -44,7 +44,7 @@ export function reglasDeLaCasa(c: ContextoDeRedaccion): string {
     "Sin menciones con @ a marcas, clientes ni personas; solo WAV y Federico se mencionan entre sí.",
     "Un enlace a una web va dentro del texto: la app no comenta.",
     "Nunca precios ni presupuestos.",
-    "«+20 años» y «+200 proyectos» son la trayectoria de Federico, no de WAV.",
+    "«+20 años» y «+600 proyectos» son la trayectoria de Federico, no de WAV.",
     "Un caso anterior a agosto de 2025 es trayectoria de Federico; nunca escribas que «WAV hizo» ese caso.",
     "Cada dato se atribuye dentro de la misma oración, como en periodismo: quién lo dice o qué tipo de fuente es, el medio y el año («Una revisión de 2022 en Social Science & Medicine encontró que…»). Una fuente secundaria, como el blog de una empresa, se nombra como lo que es en esa oración, sin párrafos de advertencia. Y nunca una sección ni una lista de fuentes, nunca «lámina N», nunca enlaces a estudios: el único enlace es la invitación o el sitio de la marca.",
     "Las citas textuales son cortas, entre comillas y aparecen literalmente en el material; si no están ahí, no las uses.",

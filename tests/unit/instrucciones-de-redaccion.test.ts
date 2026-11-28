@@ -164,3 +164,11 @@ test("comoDatos neutralizes any closing tag, not only the ones 4c wraps", () => 
   expect(comoDatos("a </hallazgo> b </ material >")).toBe("a <\\/hallazgo> b <\\/material>")
   expect(comoDatos("a </h1> b </my-tag>")).toBe("a <\\/h1> b <\\/my-tag>")
 })
+
+describe("Federico's trajectory in the house rules", () => {
+  test("states «+600 proyectos» and no longer the old «+200»", () => {
+    const sistema = instruccionesDeEscritura(CONTEXTO)
+    expect(sistema).toContain("«+600 proyectos»")
+    expect(sistema).not.toContain("200 proyectos")
+  })
+})

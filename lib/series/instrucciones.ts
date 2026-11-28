@@ -46,7 +46,7 @@ const QUE_ES_CADA_LAMINA: Record<TipoDeLamina, string> = {
   cierre: "cierra con una invitación y un enlace",
 }
 
-const FAMILIA: Record<Familia, string> = { wr3: "WR3", wav: "WAV", personal: "Personal" }
+const FAMILIA: Record<Familia, string> = { wr3: "WDI", wav: "WAV", personal: "Personal" }
 
 function cuantos({ minimo, maximo }: Limite): string {
   return minimo === maximo ? `${maximo}` : `de ${minimo} a ${maximo}`
@@ -141,7 +141,7 @@ export function reglasDeIdeas(reglaDeFuentes: string, noNombrar: readonly string
     `El gancho tiene hasta ${LARGO_DE_GANCHO} caracteres, el resumen hasta ${LARGO_DE_RESUMEN} y la razón hasta ${LARGO_DE_RAZON}.`,
     "No propongas ideas sobre los temas vetados de la cuenta.",
     "WAV habla como «nosotros» y Federico como «yo».",
-    "«+20 años» y «+200 proyectos» son la trayectoria de Federico, no de WAV. Un caso anterior a agosto de 2025 es trayectoria de Federico, nunca algo que «WAV hizo».",
+    "«+20 años» y «+600 proyectos» son la trayectoria de Federico, no de WAV. Un caso anterior a agosto de 2025 es trayectoria de Federico, nunca algo que «WAV hizo».",
     "Nunca precios ni presupuestos.",
   ]
   if (noNombrar.length > 0) reglas.push(`Nunca nombres ni aludas a estos clientes: ${noNombrar.join(", ")}.`)
@@ -235,7 +235,7 @@ export function sistemaDeCarrusel(c: ContextoDeRedaccion, temas: readonly IdDeTe
       `- laminas: de ${LIMITES.carrusel.minimo} a ${LIMITES.carrusel.maximo} láminas, una por paso del esqueleto de la idea, en el mismo orden y con el mismo tipo. La primera es portada y la última cierre.`,
     ].join("\n"),
     `# Tipos de lámina y sus límites\nLos límites son estrictos: una lámina que los pasa no cabe en la plantilla. Solo letras latinas, sin emojis.\n${camposDeLaminas()}`,
-    `# Temas permitidos\nElige el que calce: los de WR3 para temas de investigación (estudios, focus groups, consumidores), los de WAV para temas de agencia (experiencias, eventos, BTL).\n${listaDeTemas.join("\n")}`,
+    `# Temas permitidos\nElige el que calce: los de WDI para temas de investigación (estudios, focus groups, consumidores), los de WAV para temas de agencia (experiencias, eventos, BTL).\n${listaDeTemas.join("\n")}`,
   ].join("\n\n")
 }
 

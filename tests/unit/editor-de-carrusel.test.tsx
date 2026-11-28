@@ -54,9 +54,9 @@ describe("EditorDeCarrusel", () => {
       "Personal claro",
       "Personal grafito",
       "Personal arena",
-      "WR3 oscura",
-      "WR3 papel",
-      "WR3 magenta",
+      "WDI oscura",
+      "WDI papel",
+      "WDI magenta",
       "WAV noche",
       "WAV papel",
       "WAV degradado",
@@ -70,9 +70,9 @@ describe("EditorDeCarrusel", () => {
     const nombres = diseno.getAllByRole("radio").map((r) => r.closest("label")?.textContent)
     expect(nombres).toHaveLength(9)
     expect(nombres.slice(0, 6)).toEqual([
-      "WR3 oscura",
-      "WR3 papel",
-      "WR3 magenta",
+      "WDI oscura",
+      "WDI papel",
+      "WDI magenta",
       "WAV noche",
       "WAV papel",
       "WAV degradado",
@@ -84,7 +84,7 @@ describe("EditorDeCarrusel", () => {
     expect(laminas()).toHaveLength(carruselInicial("wav").laminas.length)
     const cierre = () => laminas().at(-1) as HTMLElement
     expect(within(cierre()).getByLabelText("Enlace")).toHaveValue("wearevision.cl")
-    fireEvent.click(screen.getByRole("radio", { name: "WR3 oscura" }))
+    fireEvent.click(screen.getByRole("radio", { name: "WDI oscura" }))
     expect(within(cierre()).getByLabelText("Enlace")).toHaveValue("research.wearevision.cl")
     expect(within(cierre()).getByLabelText("Título")).toHaveValue("Lee la guía completa")
   })
@@ -99,7 +99,7 @@ describe("EditorDeCarrusel", () => {
     montar()
     const cierre = laminas().at(-1) as HTMLElement
     fireEvent.change(within(cierre).getByLabelText("Enlace"), { target: { value: "wearevision.cl/guia" } })
-    fireEvent.click(screen.getByRole("radio", { name: "WR3 oscura" }))
+    fireEvent.click(screen.getByRole("radio", { name: "WDI oscura" }))
     expect(within(laminas().at(-1) as HTMLElement).getByLabelText("Enlace")).toHaveValue("wearevision.cl/guia")
   })
 

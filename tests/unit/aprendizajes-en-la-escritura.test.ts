@@ -26,17 +26,18 @@ const huella = (texto: string) => createHash("sha256").update(texto).digest("hex
 const CON = (aprendizajes: string[]) => ({ ...CONTEXTO, aprendizajes })
 const ENCABEZADO = "# Lo que funciona en esta cuenta"
 
-// The hashes were taken from the prompts before learnings existed: with none approved, the cached prefix must not move.
+// The hashes are the prompts with no learnings approved (retaken when WR3 became WDI and +200 became +600): with none
+// approved, the cached prefix must not move.
 describe("prompts without learnings", () => {
   test("instruccionesDeEscritura is byte-identical to what it was before learnings", () => {
     expect(huella(instruccionesDeEscritura(CONTEXTO))).toBe(
-      "7629ab163e631b5fbfe322e46da5192dfc23d81ec94da0230124c184123f7083",
+      "c80ae04fa74a8f33389871e1a569eb7b30e2da706ba2d71c6da46ebcd1408141",
     )
   })
 
   test("sistemaDeCarrusel is byte-identical to what it was before learnings", () => {
     expect(huella(sistemaDeCarrusel(CONTEXTO, ["oscura", "wav-noche"]))).toBe(
-      "6fd792d80bcc0f27e5c2966880b5c7f96b839353dfff5a333ce1eec9a6a6dd18",
+      "e26810cb0bafc5972f91cff177c1f4282a7b1379ac4e244a21056cfc578d92b4",
     )
   })
 })
