@@ -1,8 +1,11 @@
-// D19, changed on 2026-11-01: every day of the week; the profile at 11:00 and the page at 15:00, Chile time.
+// D19, changed on 2026-11-28: Monday to Thursday; the profile at 11:00 and the page at 15:00, Chile time.
+// Only proposals follow these days: a person can still move a piece to any day by hand.
 const ZONA = "America/Santiago"
 const HORA_POR_TIPO = { persona: 11, empresa: 15 } as const
 const MARGEN_MS = 30 * 60_000
 const DIA_MS = 86_400_000
+// getUTCDay of the Chile date: 1 Monday … 4 Thursday.
+const DIAS_DE_PUBLICACION: ReadonlySet<number> = new Set([1, 2, 3, 4])
 
 function desfaseMs(instante: Date): number {
   const partes = Object.fromEntries(
@@ -46,7 +49,8 @@ export function fechaEnSantiago(instante: number): { anio: number; mes: number; 
 export function proponerFecha(tipo: "persona" | "empresa", ocupados: readonly number[], ahora: number): Date {
   const tomados = new Set(ocupados)
   for (let i = 0; i < 60; i++) {
-    const { anio, mes, dia } = fechaEnSantiago(ahora + i * DIA_MS)
+    const { anio, mes, dia, diaSemana } = fechaEnSantiago(ahora + i * DIA_MS)
+    if (!DIAS_DE_PUBLICACION.has(diaSemana)) continue
     const candidato = enSantiago(anio, mes, dia, HORA_POR_TIPO[tipo], 0)
     if (candidato.getTime() < ahora + MARGEN_MS || tomados.has(candidato.getTime())) continue
     return candidato

@@ -22,22 +22,22 @@ describe("proponerFecha", () => {
     expect(proponerFecha("empresa", ocupado, AHORA).toISOString()).toBe("2026-10-29T18:00:00.000Z")
   })
 
-  test("every day of the week counts, weekends too, and never less than 30 minutes ahead", () => {
+  test("only Monday to Thursday count (D19, 2026-11-28), and never less than 30 minutes ahead", () => {
     const juevesTarde = Date.parse("2026-10-29T14:45:00Z") // Thursday 11:45 in Chile, past the profile slot
-    expect(proponerFecha("persona", [], juevesTarde).toISOString()).toBe("2026-10-30T14:00:00.000Z")
-    const viernesTomado = [Date.parse("2026-10-30T14:00:00Z")]
-    expect(proponerFecha("persona", viernesTomado, juevesTarde).toISOString()).toBe("2026-10-31T14:00:00.000Z")
+    expect(proponerFecha("persona", [], juevesTarde).toISOString()).toBe("2026-11-02T14:00:00.000Z")
+    const lunesTomado = [Date.parse("2026-11-02T14:00:00Z")]
+    expect(proponerFecha("persona", lunesTomado, juevesTarde).toISOString()).toBe("2026-11-03T14:00:00.000Z")
   })
 })
 
 describe("repartirFechas", () => {
-  test("gives consecutive free slots of one account, never reusing one (plano: repartir)", () => {
+  test("gives the next free Monday-to-Thursday slots of one account, never reusing one (plano: repartir)", () => {
     const AHORA = Date.parse("2026-10-28T13:00:00Z") // Wednesday 10:00 in Chile
     const ocupado = [Date.parse("2026-10-29T18:00:00Z")]
     expect(repartirFechas("empresa", ocupado, 3, AHORA).map((f) => f.toISOString())).toEqual([
       "2026-10-28T18:00:00.000Z",
-      "2026-10-30T18:00:00.000Z",
-      "2026-10-31T18:00:00.000Z",
+      "2026-11-02T18:00:00.000Z",
+      "2026-11-03T18:00:00.000Z",
     ])
   })
 })
