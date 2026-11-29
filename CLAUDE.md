@@ -68,7 +68,7 @@ Para bugs o tweaks rápidos: invocar `triage-lead` agent (global).
 
 - App web instalable en la pantalla de inicio del iPhone, mobile-first, con web push. Sin correo ni WhatsApp para avisos (D16).
 - URL: postia.wearevision.cl.
-- Fase 1: solo Federico aprueba; LinkedIn primero (perfil + página), 3 publicaciones por semana en cada una.
+- Fase 1: solo Federico aprueba; LinkedIn primero (perfil + página), 4 publicaciones por semana en cada una (D19).
 - El motor propone ideas el domingo en la tarde. Federico firma en dos ventanas al día, mañana y tarde, con todo lo pendiente junto; lo urgente avisa de inmediato (D26).
 - Desarrollo desde cero (D8): repo nuevo y no se copia código de Conidolly (`~/Projects/estudio-coni`) ni de Ingesta. Sirven solo como referencia para entender cómo se resolvió algo; PostIA escribe su propio código, con pruebas primero.
 - Ingesta es un módulo dentro de PostIA, no una app aparte (D7). Su objetivo es crear ideas cruzando investigaciones con Voyage: el mapa de temas y el motor de cruces entran en la fase 1, alimentados por las investigaciones; subir material propio queda en la fase 3.
@@ -86,8 +86,8 @@ Para bugs o tweaks rápidos: invocar `triage-lead` agent (global).
 - Una semana de reserva firmada por cuenta: si la pieza del día no tiene firma, sale una de la reserva y la pendiente se corre. Firmar una pieza de reserva autoriza que la app le ponga fecha (D21).
 - Sin menciones con @ a marcas, clientes ni personas; solo WAV y Federico se mencionan entre sí. Los enlaces van dentro del texto (D22).
 - Los posts de WR3 salen de la página de WAV, con plantillas de WR3.
-- Horarios (D19), en hora de Chile: todos los días, de lunes a domingo (cambio del 1 de noviembre de 2026); perfil de Federico a las 11:00 y página de WAV a las 15:00; Instagram (fase 2) a las 13:00. Una fecha con otra pieza de la misma cuenta se puede elegir: la app avisa a qué hora sale la otra. Se ajustan cuando haya métricas.
-- Todas las decisiones del plano están tomadas (26 de 26). Meta propuesta: 3 publicaciones por semana por cuenta durante 8 semanas, con menos de 30 minutos de Federico a la semana.
+- Horarios (D19), en hora de Chile: de lunes a jueves, 4 por semana en cada cuenta (cambio del 28 de noviembre de 2026; antes todos los días); perfil de Federico a las 11:00 y página de WAV a las 15:00; la app propone solo esos días, pero a mano se puede elegir cualquiera; Instagram (fase 2) a las 13:00. Una fecha con otra pieza de la misma cuenta se puede elegir: la app avisa a qué hora sale la otra. Se ajustan cuando haya métricas.
+- Todas las decisiones del plano están tomadas (26 de 26). Meta propuesta: 4 publicaciones por semana por cuenta durante 8 semanas, con menos de 30 minutos de Federico a la semana.
 
 ## Documentación de LinkedIn
 
