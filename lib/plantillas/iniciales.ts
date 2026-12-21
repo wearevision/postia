@@ -76,6 +76,15 @@ const CIERRES: Record<Familia, { antetitulo: string; titulo: string; enlace: str
   personal: { antetitulo: "Plantilla · Carrusel personal", titulo: "Sígueme para más", enlace: PERFIL_DE_FEDERICO },
 }
 
+/**
+ * The closing slide's link follows the theme: a WDI carousel ending on wearevision.cl, or a WAV one on the research
+ * site, reads as two brands (2026-12-21). Claude writes the rest of the slide; the link is not its call.
+ */
+export function conCierreDeSuFamilia(diseno: Carrusel, familia: Familia): Carrusel {
+  const enlace = CIERRES[familia].enlace
+  return { ...diseno, laminas: diseno.laminas.map((l) => (l.tipo === "cierre" ? { ...l, enlace } : l)) }
+}
+
 /** The editor's starting carousel for a family. */
 export function carruselInicial(familia: Familia): Carrusel {
   const c = CIERRES[familia]

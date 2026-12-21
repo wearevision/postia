@@ -2,8 +2,9 @@ import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod"
 import { z } from "zod"
 import { Falla } from "@/lib/dominio/falla"
 import type { Pedir } from "@/lib/ia/claude"
+import { conCierreDeSuFamilia } from "@/lib/plantillas/iniciales"
 import { type Carrusel, Lamina, revisarCarrusel } from "@/lib/plantillas/laminas"
-import type { IdDeTema } from "@/lib/plantillas/temas"
+import { familiaDe, type IdDeTema } from "@/lib/plantillas/temas"
 import type { ContextoDeRedaccion } from "@/lib/redaccion/instrucciones"
 import { leer, textoValido } from "@/lib/redaccion/redactar"
 import {
@@ -122,5 +123,6 @@ export async function escribirCarrusel(
     if (!revisado.ok) throw new Falla(`No pude ajustar las láminas a la plantilla: ${revisado.error}`)
   }
   const { texto } = textoValido({ texto: escrito.texto, nota: "" })
-  return { texto, titulo: revisado.titulo, tema: revisado.tema, diseno: revisado.diseno }
+  const diseno = conCierreDeSuFamilia(revisado.diseno, familiaDe(revisado.tema))
+  return { texto, titulo: revisado.titulo, tema: revisado.tema, diseno }
 }
