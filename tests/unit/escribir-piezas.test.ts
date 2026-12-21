@@ -3,6 +3,7 @@ import { describe, expect, test, vi } from "vitest"
 import { Falla } from "@/lib/dominio/falla"
 import { PasoYaPagado, TopeAlcanzado } from "@/lib/gasto/pagar"
 import type { Pedir, RespuestaDeClaude } from "@/lib/ia/claude"
+import { PERFIL_DE_FEDERICO } from "@/lib/plantillas/iniciales"
 import type { ContextoDeRedaccion } from "@/lib/redaccion/instrucciones"
 import {
   type AsignacionAEscribir,
@@ -222,7 +223,10 @@ describe("escribirPiezas", () => {
       tema: "personal-claro",
       titulo: "Tres mitos",
       texto: "Abre el carrusel. Fuente: Medio.",
-      diseno: { antetitulo: "Federico Elgueta", laminas: LAMINAS },
+      diseno: {
+        antetitulo: "Federico Elgueta",
+        laminas: LAMINAS.map((l) => (l.tipo === "cierre" ? { ...l, enlace: PERFIL_DE_FEDERICO } : l)),
+      },
       lineaVersion: 4,
       planeadaPara: new Date(JUEVES_11),
     })

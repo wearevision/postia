@@ -48,6 +48,9 @@ const LAMINAS = [
   { tipo: "cierre", titulo: "Conversemos", cuerpo: "Te contamos cómo lo hacemos.", enlace: "wearevision.cl" },
 ]
 
+/** What a WDI-themed carousel ends with: the research site, whatever Claude wrote. */
+const LAMINAS_WDI = [...LAMINAS.slice(0, 2), { ...LAMINAS[2], enlace: "research.wearevision.cl" }]
+
 function escrito(extra: Record<string, unknown> = {}) {
   return {
     texto: "Abre el carrusel: tres mitos sobre los focus groups. Según Medio, 2024",
@@ -83,6 +86,18 @@ const escribirCon = (pedir: Pedir) =>
   escribirCarrusel(pedir, CONTEXTO, { clave: "carrusel:asignacion:a1", idea: IDEA, hallazgos: HALLAZGOS, temas: TEMAS })
 
 describe("escribirCarrusel", () => {
+  test("the closing slide links to the site of the theme's family, whatever Claude wrote", async () => {
+    const r = await escribirCarrusel(pedirQueResponde(respuesta(escrito({ tema: "wav-noche" }))), CONTEXTO, {
+      clave: "k",
+      idea: IDEA,
+      hallazgos: HALLAZGOS,
+      temas: ["wav-noche"],
+    })
+    expect(r.diseno.laminas.at(-1)).toMatchObject({ tipo: "cierre", enlace: "wearevision.cl" })
+    const wdi = await escribirCon(pedirQueResponde(respuesta(escrito({ tema: "oscura" }))))
+    expect(wdi.diseno.laminas.at(-1)).toMatchObject({ tipo: "cierre", enlace: "research.wearevision.cl" })
+  })
+
   test("asks Opus once under the key, charged to the brand, and returns the copy, title, theme and slides", async () => {
     const pedir = pedirQueResponde(respuesta(escrito()))
     const r = await escribirCon(pedir)
@@ -97,7 +112,10 @@ describe("escribirCarrusel", () => {
       texto: escrito().texto,
       titulo: "Tres mitos de los focus groups",
       tema: "papel",
-      diseno: { antetitulo: "WR3 Research", laminas: LAMINAS },
+      diseno: {
+        antetitulo: "WR3 Research",
+        laminas: LAMINAS_WDI,
+      },
     })
   })
 
@@ -111,7 +129,7 @@ describe("escribirCarrusel", () => {
     const mensaje = JSON.stringify(pedido.mensajes)
     expect(mensaje).toContain("Lámina 2: El título pasa las 12 palabras.")
     expect(mensaje).toContain("muchas más de doce palabras")
-    expect(r.diseno.laminas).toEqual(LAMINAS)
+    expect(r.diseno.laminas).toEqual(LAMINAS_WDI)
   })
 
   test("a second refusal fails with the template's error", async () => {
