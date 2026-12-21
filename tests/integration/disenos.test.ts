@@ -110,6 +110,47 @@ describe("design requests", () => {
     expect(p).toEqual({ estado: "hecho", resultado_pieza_id: pieza })
   })
 
+  test("a hand text edit keeps the theme and slides when the PDF is the same, and drops them with another PDF", async () => {
+    const { data: id } = await dueno.db.rpc("pedir_diseno", pedido(cuenta))
+    await tomarSolo(id as string)
+    const ruta = RUTA(marca)
+    const { data: guardado } = await admin().rpc("guardar_diseno", {
+      p_pedido: id as string,
+      p_archivo_ruta: ruta,
+      p_archivo_sha256: SHA,
+    })
+    const { pieza } = guardado as { pieza: string; version: string }
+    const mismo = await dueno.db.rpc("nueva_version", {
+      p_pieza: pieza,
+      p_texto: "Texto sin enlace",
+      p_titulo: "Documento",
+      p_archivo_ruta: ruta,
+      p_archivo_sha256: SHA,
+    })
+    expect(mismo.error).toBeNull()
+    const { data: conDiseno } = await admin()
+      .from("versiones")
+      .select("tema, diseno")
+      .eq("id", mismo.data as string)
+      .single()
+    expect(conDiseno).toEqual({ tema: "wav-noche", diseno })
+
+    const otro = await dueno.db.rpc("nueva_version", {
+      p_pieza: pieza,
+      p_texto: "Otro PDF",
+      p_titulo: "Documento",
+      p_archivo_ruta: RUTA(marca),
+      p_archivo_sha256: "b".repeat(64),
+    })
+    expect(otro.error).toBeNull()
+    const { data: sinDiseno } = await admin()
+      .from("versiones")
+      .select("tema, diseno")
+      .eq("id", otro.data as string)
+      .single()
+    expect(sinDiseno).toEqual({ tema: null, diseno: null })
+  })
+
   test("a new render of a signed piece is a new version that drops the signature", async () => {
     const pieza = await carruselDe(dueno.db, cuenta, marca)
     const v1 = await versionVigente(pieza)
