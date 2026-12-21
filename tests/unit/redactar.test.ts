@@ -58,6 +58,34 @@ describe("escribir", () => {
   })
 })
 
+describe("escribir sin direcciones web", () => {
+  async function escrito(texto: string) {
+    const pedir = responde({ texto: JSON.stringify({ texto, nota: "Nota" }), detenido: "end_turn", bloques: [] })
+    return escribir(pedir, CONTEXTO, { clave: "k", encargo: "Post", material: null, pilar: null })
+  }
+
+  test("removes a web address Claude wrote, since Destino adds the link, and tells Federico in the note", async () => {
+    const r = await escrito(
+      "Idea.\n\n¿Cómo cuidas el contexto? Mira cómo trabajamos: research.wearevision.cl/?utm_source=linkedin&utm_medium=carrusel",
+    )
+    expect(r.texto).toBe("Idea.\n\n¿Cómo cuidas el contexto? Mira cómo trabajamos.")
+    expect(r.nota).toBe("Nota\nQuité una dirección web del texto: el enlace lo pone Destino.")
+  })
+
+  test("drops a line left empty and turns «conversemos:» into a sentence", async () => {
+    const r = await escrito(
+      "Uno.\n\nhttps://www.wearevision.cl/decisiones/x?utm_campaign=y\n\nSi la armas, conversemos: wearevision.cl",
+    )
+    expect(r.texto).toBe("Uno.\n\nSi la armas, conversemos.")
+  })
+
+  test("keeps emails, decimals, abbreviations and plain text untouched", async () => {
+    const texto = "Escribe a federico@wearevision.cl. Subió 3.5 puntos, p. ej. en S.A. y Node.js."
+    const r = await escrito(texto)
+    expect(r).toEqual({ texto, nota: "Nota" })
+  })
+})
+
 describe("reescribir", () => {
   test("sends the current text and the instruction", async () => {
     const pedir = responde({ texto: JSON.stringify({ texto: "Corto", nota: "" }), detenido: "end_turn", bloques: [] })
