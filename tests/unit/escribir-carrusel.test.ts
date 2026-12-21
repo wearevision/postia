@@ -50,7 +50,7 @@ const LAMINAS = [
 
 function escrito(extra: Record<string, unknown> = {}) {
   return {
-    texto: "Abre el carrusel: tres mitos sobre los focus groups. Fuente: Medio, https://medio.cl/1",
+    texto: "Abre el carrusel: tres mitos sobre los focus groups. Según Medio, 2024",
     titulo: "Tres mitos de los focus groups",
     tema: "papel",
     antetitulo: "WR3 Research",

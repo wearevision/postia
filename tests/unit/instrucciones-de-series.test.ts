@@ -196,6 +196,11 @@ describe("sistemaDeCarrusel", () => {
     expect(sistema).not.toContain("personal-claro")
   })
 
+  test("the post copy carries no web address: Destino adds the link", () => {
+    expect(sistema).toContain("Sin enlaces ni direcciones web en el texto: el enlace lo pone Destino.")
+    expect(sistema).not.toContain("Los enlaces van dentro del texto")
+  })
+
   test("puts each data point's source on its slide and attributes key data inline in the post copy", () => {
     expect(sistema).toContain("la lámina que lo muestra lleva su fuente en el campo fuente (medio y año)")
     expect(sistema).toContain("dentro de la oración")
@@ -220,7 +225,13 @@ describe("sistemaDeCarrusel", () => {
   })
 
   test("gives the post copy its own role, the title limit and the sources", () => {
-    for (const fragmento of ["abrir el carrusel", "3000 caracteres", "100 caracteres", "fuente", "dentro del texto"]) {
+    for (const fragmento of [
+      "abrir el carrusel",
+      "3000 caracteres",
+      "100 caracteres",
+      "fuente",
+      "Sin enlaces ni direcciones web",
+    ]) {
       expect(sistema).toContain(fragmento)
     }
   })

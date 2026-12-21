@@ -144,6 +144,13 @@ describe("mensajes", () => {
     expect(sistema).not.toContain("Todo dato lleva su fuente en el texto")
   })
 
+  test("tells the writer never to write a web address: Destino adds the link", () => {
+    const sistema = instruccionesDeEscritura(CONTEXTO)
+    expect(sistema).toContain("No escribas enlaces ni direcciones web en el texto")
+    expect(sistema).not.toContain("Un enlace a una web va dentro del texto")
+    expect(sistema).not.toContain("el único enlace es la invitación")
+  })
+
   test("the review flags a fact without attribution in its sentence and sources as a list", () => {
     const sistema = instruccionesDeRevision(CONTEXTO)
     expect(sistema).toContain("dato_sin_fuente: una cifra o un hecho sin atribución en su oración")

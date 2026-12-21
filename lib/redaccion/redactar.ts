@@ -47,14 +47,51 @@ export function leer<T>(respuesta: RespuestaDeClaude, esquema: z.ZodType<T>): T 
   return leido.data
 }
 
+const DIRECCION =
+  /^(?:https?:\/\/\S+|www\.\S+|(?:[a-z0-9-]+\.)+(?:cl|com|org|net|io|ai|co|es|mx|ar|pe|app|dev|info|edu|gov|ly)(?:[/?#]\S*)?)$/i
+const QUITE_UNA_DIRECCION = "Quité una dirección web del texto: el enlace lo pone Destino."
+
+function esDireccion(palabra: string): boolean {
+  return !palabra.includes("@") && DIRECCION.test(palabra.replace(/[.,;:!?)»"]+$/, ""))
+}
+
+/**
+ * Destino appends the piece's link (page + ref code) at gate 1. A web address Claude writes on its own skips the
+ * code and may point to a page that does not exist (2026-12-21: 13 pieces with hand-made UTM links), so it goes.
+ * A lead-in left hanging («conversemos:») becomes a sentence; a line left empty goes too.
+ */
+function sinDirecciones(texto: string): { texto: string; quitadas: boolean } {
+  let quitadas = false
+  const lineas = texto.split("\n").flatMap((linea) => {
+    const palabras = linea.split(/(\s+)/)
+    if (!palabras.some(esDireccion)) return [linea]
+    quitadas = true
+    const sin = palabras
+      .filter((p) => !esDireccion(p))
+      .join("")
+      .replace(/[ \t]{2,}/g, " ")
+      .trimEnd()
+      .replace(/:$/, ".")
+    return sin.trim() ? [sin] : []
+  })
+  return {
+    texto: lineas
+      .join("\n")
+      .replace(/\n{3,}/g, "\n\n")
+      .trim(),
+    quitadas,
+  }
+}
+
 /** 4c's text rules, shared with the carousel writer's post copy. */
 export function textoValido(escrito: Escrito): Escrito {
-  const texto = normalizarTexto(escrito.texto)
+  const { texto, quitadas } = sinDirecciones(normalizarTexto(escrito.texto))
   if (!texto.trim()) throw new Falla("Claude devolvió un texto vacío. Pídelo de nuevo.")
   if ([...texto].length > LARGO_MAXIMO) {
     throw new Falla("Claude escribió más de 3000 caracteres. Pide una versión más corta.")
   }
-  return { texto, nota: escrito.nota.trim() }
+  const nota = [escrito.nota.trim(), quitadas ? QUITE_UNA_DIRECCION : ""].filter(Boolean).join("\n")
+  return { texto, nota }
 }
 
 export async function escribir(

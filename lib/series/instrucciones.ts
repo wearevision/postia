@@ -227,7 +227,7 @@ export function sistemaDeCarrusel(c: ContextoDeRedaccion, temas: readonly IdDeTe
     `# Reglas que no se rompen\n${reglasDeLaCasa(c)}`,
     [
       "# Lo que respondes",
-      "- texto: el texto del post que acompaña al carrusel. Tiene su propio papel: invita a abrir el carrusel, no lo repite. Los enlaces van dentro del texto.",
+      "- texto: el texto del post que acompaña al carrusel. Tiene su propio papel: invita a abrir el carrusel, no lo repite. Sin enlaces ni direcciones web en el texto: el enlace lo pone Destino.",
       "- Cada dato va atribuido: la lámina que lo muestra lleva su fuente en el campo fuente (medio y año), y el texto del post atribuye los datos clave dentro de la oración, en breve, sin lista de fuentes, sin «lámina N» y sin enlaces a estudios.",
       `- titulo: el título del documento, hasta ${LARGO_DEL_TITULO_DEL_DOCUMENTO} caracteres.`,
       "- tema: uno de los temas permitidos, por su id.",
