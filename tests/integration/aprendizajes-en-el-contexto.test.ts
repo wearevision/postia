@@ -62,7 +62,7 @@ describe("contextoDeRedaccion: aprendizajes", () => {
 
   test("takes at most 10, the newest ones", async () => {
     for (let n = 1; n <= 12; n++)
-      await aprendizaje(otraCuenta, `Tanda ${n}`, "aprobado", `2026-12-${String(n).padStart(2, "0")}T10:00:00Z`)
+      await aprendizaje(otraCuenta, `Tanda ${n}`, "aprobado", `2099-01-${String(n).padStart(2, "0")}T10:00:00Z`)
     const { aprendizajes } = await contexto(otraCuenta)
     expect(aprendizajes).toHaveLength(10)
     expect(aprendizajes[0]).toBe("Tanda 12")
