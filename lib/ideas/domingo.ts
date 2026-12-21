@@ -59,7 +59,7 @@ function inicioDelDia(dia: string): string {
   return enSantiago(anio ?? 0, mes ?? 0, d ?? 0, 0, 0).toISOString()
 }
 
-/** The next week, Monday 00:00 to the Monday after, in Chile (D19 slots fall Monday to Thursday). */
+/** D19 publishes every day: the next week's Monday 00:00 to the Monday after, in Chile. */
 export function semanaQueViene(ahora: number): { desde: string; hasta: string } {
   const { diaSemana } = fechaEnSantiago(ahora)
   const lunes = sumarDias(diaEnSantiago(ahora), (8 - diaSemana) % 7 || 7)
