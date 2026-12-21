@@ -497,7 +497,11 @@ describe("repositorioDeEscritura", () => {
       origen: "claude",
       linea_version: 1,
       estado: "pendiente",
-      diseno: { antetitulo: "WR3 Research", laminas: LAMINAS },
+      // The closing slide links to the WDI site: the theme is «oscura», whatever Claude wrote.
+      diseno: {
+        antetitulo: "WR3 Research",
+        laminas: LAMINAS.map((l) => (l.tipo === "cierre" ? { ...l, enlace: "research.wearevision.cl" } : l)),
+      },
     })
     expect(Date.parse(pedido?.planeada_para ?? "")).toBe(fecha)
     await admin()
