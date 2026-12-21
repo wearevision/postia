@@ -84,6 +84,26 @@ describe("escribir sin direcciones web", () => {
     const r = await escrito(texto)
     expect(r).toEqual({ texto, nota: "Nota" })
   })
+
+  test("keeps an invitation as a sentence but drops a short lead-in that only introduced the link", async () => {
+    const r = await escrito(
+      "Uno.\n\nMás sobre WDI: research.wearevision.cl\n\nConversemos antes de imprimir: wearevision.cl/x",
+    )
+    expect(r.texto).toBe("Uno.\n\nConversemos antes de imprimir.")
+  })
+
+  test("keeps a medium named by its domain, like Phys.org, when it has no path", async () => {
+    const texto = "Una nota publicada en Phys.org cuenta un experimento, según Phys.org en 2021."
+    expect(await escrito(texto)).toEqual({ texto, nota: "Nota" })
+  })
+
+  test("removes a bracketed link placeholder and an address with a path on any site", async () => {
+    const r = await escrito(
+      "Uno.\n\nRevisa la decisión aquí: [enlace con código de origen a research.wearevision.cl/decisiones/…]\n\n[Enlace a la página de esa decisión.]\n\nLa ley: bcn.cl/leychile/navegar?idNorma=1\n\nhttps://research.wearevision.cl/decisiones/[página]?origen=[código]",
+    )
+    expect(r.texto).toBe("Uno.")
+    expect(r.nota).toContain("Quité una dirección web")
+  })
 })
 
 describe("reescribir", () => {

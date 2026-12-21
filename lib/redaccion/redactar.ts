@@ -47,32 +47,50 @@ export function leer<T>(respuesta: RespuestaDeClaude, esquema: z.ZodType<T>): T 
   return leido.data
 }
 
-const DIRECCION =
-  /^(?:https?:\/\/\S+|www\.\S+|(?:[a-z0-9-]+\.)+(?:cl|com|org|net|io|ai|co|es|mx|ar|pe|app|dev|info|edu|gov|ly)(?:[/?#]\S*)?)$/i
+const CON_ESQUEMA = /^(?:https?:\/\/|www\.)\S+$/i
+const CON_RUTA = /^(?:[a-z0-9-]+\.)+[a-z]{2,}[/?#]\S*$/i
+const NUESTRO = /^(?:[a-z0-9-]+\.)*wearevision\.cl$/i
+/** «[enlace con código de origen a …]»: Claude's stand-in for a link it was told to add. */
+const MARCADOR_DE_ENLACE = /\[[^\]\n]*(?:enlace|link|código|codigo|página|pagina)[^\]\n]*\]/gi
 const QUITE_UNA_DIRECCION = "Quité una dirección web del texto: el enlace lo pone Destino."
 
+/** A bare domain without a path is often a medium named in a sentence («según Phys.org»); only ours is a link. */
 function esDireccion(palabra: string): boolean {
-  return !palabra.includes("@") && DIRECCION.test(palabra.replace(/[.,;:!?)»"]+$/, ""))
+  if (palabra.includes("@")) return false
+  const limpia = palabra.replace(/[.,;:!?)\]»"…]+$/, "")
+  return CON_ESQUEMA.test(limpia) || CON_RUTA.test(limpia) || NUESTRO.test(limpia)
+}
+
+/**
+ * What a line says once its address is gone. A short lead-in that only introduced the link («Más sobre WDI:») goes;
+ * an invitation («conversemos:») or a lead-in closing a longer line becomes a sentence.
+ */
+function cerrarIntroduccion(linea: string): string | null {
+  if (!linea.endsWith(":")) return linea
+  const base = linea.slice(0, -1)
+  const invita = /convers|escr[ií]b/i.test(base)
+  const soloIntroduce = !/[.?!]/.test(base) && base.trim().split(/\s+/).length <= 8
+  return soloIntroduce && !invita ? null : `${base}.`
 }
 
 /**
  * Destino appends the piece's link (page + ref code) at gate 1. A web address Claude writes on its own skips the
- * code and may point to a page that does not exist (2026-12-21: 13 pieces with hand-made UTM links), so it goes.
- * A lead-in left hanging («conversemos:») becomes a sentence; a line left empty goes too.
+ * code and may point to a page that does not exist (2026-12-21: hand-made UTM links and «[enlace …]» stand-ins in
+ * 28 pieces), so it goes. A lead-in left hanging («conversemos:») becomes a sentence; a line left empty goes too.
  */
 function sinDirecciones(texto: string): { texto: string; quitadas: boolean } {
   let quitadas = false
   const lineas = texto.split("\n").flatMap((linea) => {
-    const palabras = linea.split(/(\s+)/)
-    if (!palabras.some(esDireccion)) return [linea]
-    quitadas = true
+    const palabras = linea.replace(MARCADOR_DE_ENLACE, "").split(/(\s+)/)
     const sin = palabras
       .filter((p) => !esDireccion(p))
       .join("")
       .replace(/[ \t]{2,}/g, " ")
       .trimEnd()
-      .replace(/:$/, ".")
-    return sin.trim() ? [sin] : []
+    if (sin === linea.trimEnd()) return [linea]
+    quitadas = true
+    const cerrada = cerrarIntroduccion(sin)
+    return cerrada?.trim() ? [cerrada] : []
   })
   return {
     texto: lineas
