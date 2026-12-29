@@ -158,6 +158,7 @@ export default async function Pieza({
   const redaccionLista = conClaude && redaccion !== null && !redaccion.pedidoAbierto && !redaccion.revisandoAuto
   const resumen = resumenDeRevision({ hallazgos, claude: claudeEnLaRevision() })
   const bloqueo = bloqueoDeFirma({
+    contenido: [version.texto, version.titulo, version.disenoCrudo],
     formato: pieza.formato,
     laminasEsperadas: version.diseno?.laminas.length ?? null,
     vistas: version.vistas.length,
